@@ -47,3 +47,18 @@ game:registry:on_block_registrated
 game:registry:on_command_registrated
 game:registry:on_entity_registrated
 game:registry:on_item_registrated
+
+
+use G.eventhandler.call(<eventname>, *, **) to call an function with the arguments,
+G.eventhandler.addEventName(<eventname>) to add an new event,
+G.eventhandler.on_event(<eventname>, <function>, bargs=[]) to add an event callback; bargs are arguments which will be added to the arguments given by call(). It returns the binding-id. PLEASE SAVE THESE ID SOMEWERE IF YOU WANT TO UNREGISTER
+
+clearEvent(<eventname>): removes ALL eventbindings to the given event
+removeEvent(<eventname>): remove the event and all eventbindings
+remove_on_event(<id>): removes the eventbinding with the given id
+
+on_block_update(<position>, <function>): binds a function to an blockupdate
+remove_on_block_update(<position>, <function>): removes the binding of a function to an blockupdate
+
+_blockupdate(<position>): internly used to call the blockupdate
+_blockremoveupdate(<position): internly used to call blockupdateremoves
